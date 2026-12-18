@@ -1,19 +1,30 @@
+# Node
 node_modules/
 dist/
-build/
-.next/
-.env
-.env.local
-*.log
-__pycache__/
-*.pyc
-.venv/
-venv/
-.env
-*.egg-info/
-.pytest_cache/
-/target/
-**/*.rs.bk
-Cargo.lock
-.env
+*.tsbuildinfo
+
+# Secrets — NEVER commit
 *.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+keystore/
+secrets/
+secret/
+seed-word*
+*secret*
+*private*
+wallet.json
+credentials.json
+deployer-key*
+private-key*
+.env
+.env.*
+*.log
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
