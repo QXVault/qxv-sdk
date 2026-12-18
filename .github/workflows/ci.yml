@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  sdk-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for package.json
+        id: check
+        run: |
+          if [ -f package.json ]; then
+            echo "has_pkg=true" >> $GITHUB_OUTPUT
+          else
+            echo "has_pkg=false" >> $GITHUB_OUTPUT
+            echo "No package.json yet — skipping Node checks."
+          fi
+
+      - name: Setup Node.js
+        if: steps.check.outputs.has_pkg == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        if: steps.check.outputs.has_pkg == 'true'
+        run: npm ci
+
+      - name: TypeScript build
+        if: steps.check.outputs.has_pkg == 'true'
+        run: npm run build
+
+      - name: Test (vitest)
+        if: steps.check.outputs.has_pkg == 'true'
+        run: npm test
+
+      - name: Audit production dependencies
+        if: steps.check.outputs.has_pkg == 'true'
+        run: npm audit --omit=dev --audit-level=high
